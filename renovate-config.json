@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Vectora OS organization defaults. Repositories extend it with github>vectora-os/.github:renovate-config and add only their own rules.",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    "group:allNonMajor",
+    "schedule:weekly",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "rangeStrategy": "pin",
+  "ignoreUnstable": true,
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Patch, minor, digest and pin updates merge themselves once the PR is approved and CI is green (GitHub auto-merge; branch rules and CODEOWNERS still apply).",
+      "matchUpdateTypes": ["patch", "minor", "digest", "pin", "pinDigest"],
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
+      "description": "Major updates: a PR of their own, never merged automatically, with a checklist.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "major-update"],
+      "prBodyNotes": [
+        "**Major update checklist**\n\n- [ ] Read the release notes and the migration guide; list the breaking changes that affect this repository.\n- [ ] Is it allowed by the version policy (latest stable only, recorded exceptions)? If not, close this PR and record why.\n- [ ] Apply the migration (for Nx and Angular: `pnpm nx migrate`, not this PR's diff alone).\n- [ ] Full checks green, including the Docker smoke and the N-1 → N upgrade.\n- [ ] Docs and version exceptions updated."
+      ]
+    }
+  ]
+}
