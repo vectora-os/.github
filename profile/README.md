@@ -11,7 +11,7 @@ Vectora gives humans and coding agents (Claude Code, Codex and others) one share
 | Repository | What it is | License | Status |
 | --- | --- | --- | --- |
 | [**core**](https://github.com/vectora-os/core) | **Vectora OS** — self-hosted workspace for developers and coding agents. One `docker compose up`, data stays on your machine or server, agents connect over MCP. | AGPL-3.0, contracts Apache-2.0 | pre-alpha |
-| [**kit**](https://github.com/vectora-os/kit) | **Vectora Kit** — an AI engineering organization for any repository: agents, skills, workflows, councils, Project Brain and quality gates for Claude Code, Codex, Cursor, OpenCode, Windsurf and Copilot. Works on its own, no Vectora server needed. | MIT | 1.x |
+| [**kit**](https://github.com/vectora-os/kit) | **Vectora Kit** — an AI engineering organization for any repository: agents, skills, workflows, councils, Project Brain and quality gates for Claude Code, Codex, Cursor, OpenCode, Windsurf and Copilot. Works on its own, no Vectora server needed. | MIT | 2.x |
 
 Start with Kit in any repository:
 
